@@ -4,15 +4,6 @@
    (não segue o tema dos Ajustes).
    ============================================================ */
 
-:root {
-  --brand: #1547d6;
-  --brand-bright: #3b6bff;
-  --ink: #12131a;
-  --ink-soft: #55554f;
-  --paper: #f4f4f2;
-  --line: #e4e4e0;
-}
-
 .logo-escuro { display: none; }
 
 * { box-sizing: border-box; }
@@ -23,7 +14,7 @@ body.carregando-page {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-family: var(--font-base);
 }
 
 .carregando {

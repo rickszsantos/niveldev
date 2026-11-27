@@ -125,9 +125,6 @@ body.auth-page {
     0 32px 64px rgba(6, 31, 94, 0.18);
 }
 
-/* Link "Voltar" não estica a largura toda do cartão */
-.auth-centro .auth-back { align-self: flex-start; }
-
 /* Logo e nome NívelDev em cima do formulário */
 .auth-logo {
   display: flex;
@@ -159,13 +156,6 @@ body.auth-page {
   }
 }
 
-/* Cadastro: exigências da senha uma embaixo da outra */
-.password-rules {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 /* ==========================================================
    Cadastro compacto: todos os campos cabem na tela sem rolar
    ========================================================== */
@@ -176,11 +166,6 @@ body.auth-page {
 
 .auth-centro .auth-panel:has(.auth-card--cadastro) {
   padding-block: 24px;
-}
-
-.auth-card--cadastro .auth-back {
-  min-height: 32px;
-  margin-bottom: 0;
 }
 
 .auth-card--cadastro .auth-logo {

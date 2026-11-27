@@ -58,7 +58,7 @@
 }
 
 .nivel-anel > span {
-  font: 700 28px 'Space Grotesk', system-ui, sans-serif;
+  font: 700 28px var(--font-title);
   color: var(--title);
 }
 
@@ -125,7 +125,7 @@
 
 .sequencia-topo strong {
   display: block;
-  font: 600 17px 'Space Grotesk', system-ui, sans-serif;
+  font: 600 17px var(--font-title);
   color: var(--title);
 }
 
@@ -192,7 +192,7 @@
 
 .app-stat strong {
   display: block;
-  font: 600 17px 'Space Grotesk', system-ui, sans-serif;
+  font: 600 17px var(--font-title);
   color: var(--title);
 }
 
@@ -213,7 +213,7 @@
   height: 138px;
   flex: none;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .app-curso-info { flex: 1; min-width: 0; }
@@ -324,7 +324,7 @@
   text-align: center;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   transition: transform .18s, box-shadow .18s;
 }

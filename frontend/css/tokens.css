@@ -1,0 +1,130 @@
+/* ============================================================
+   NívelDev — design tokens (fonte única de cor, tipo, espaço)
+   Carregue ESTE arquivo primeiro em todas as páginas.
+   Regra: nenhum outro CSS declara cores de marca/neutros;
+   use sempre var(--nome-do-token). Para mudar a marca, mude aqui.
+   Neutros: família levemente fria (combina com o azul da marca).
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Marca ---------- */
+  --brand-deep: #0c1c4d;     /* azul profundo: títulos, fundos escuros */
+  --brand: #1547d6;          /* azul da logo: botões, links */
+  --brand-hover: #0f3bb8;    /* hover/pressionado: sempre ESCURECE */
+  --brand-bright: #3b6bff;   /* realce e foco (nunca fundo de texto branco) */
+  --brand-text: #1547d6;     /* azul para texto/ícone (mais claro no escuro) */
+  --brand-tint: #e3ecff;     /* fundo azul suave (ícones, tags) */
+  --brand-tint-hover: #cfdcfb;
+  --brand-soft: var(--brand-tint); /* alias (antes usado sem existir) */
+  --accent: #ffc61a;         /* destaque (selos, CTA secundário) */
+  --on-accent: #0c1c4d;      /* texto sobre --accent */
+
+  /* ---------- Neutros ---------- */
+  --ink: #12131a;
+  --ink-soft: #525a6b;
+  --ink-faint: #656d7e;      /* ≥ 4,5:1 sobre paper/card/surface */
+  --title: #0c1c4d;
+  --paper: #f5f7fb;          /* fundo da página */
+  --card: #ffffff;           /* fundo de cards */
+  --line: #e2e7f0;           /* bordas e divisores */
+  --surface: #e8ecf4;        /* hover e áreas rebaixadas */
+  --surface-soft: #f9fafd;   /* cabeçalho de tabela, faixas sutis */
+  --hover: #e8edf6;
+  --sidebar-bg: #f1f4fa;
+  --nav-ativo: #0c1c4d;
+  --border-control: #7d889c; /* borda de campos/controles (≥ 3:1) */
+  --glow: rgba(21, 71, 214, .05);
+  --focus: #1547d6;          /* cor do anel de foco */
+
+  /* ---------- Semânticas ---------- */
+  --ok: #0e7040;       --ok-bg: #e5f5ec;
+  --warn: #a15c07;     --warn-bg: #fdf1dc;
+  --bad: #b42318;      --bad-bg: #fdeceb;
+  --info: #1d3f9e;     --info-bg: #eef3ff;
+
+  /* ---------- Apoio (ícones das trilhas) ---------- */
+  --teal: #0f766e;
+  --amber: #b45309;
+  --purple: #6d28d9;
+
+  /* ---------- Tipografia ---------- */
+  --font-title: 'Space Grotesk', system-ui, sans-serif;
+  --font-base: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  --fs-xs: 12px;     /* mínimo legível */
+  --fs-sm: 13px;
+  --fs-base: 14px;   /* interface */
+  --fs-md: 16px;     /* corpo e campos */
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-4xl: 40px;    /* hero (usar com clamp) */
+
+  /* ---------- Espaçamento (base 4) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+
+  /* ---------- Raios ---------- */
+  --radius-sm: 6px;    /* botões, campos, tags */
+  --radius-md: 8px;    /* cards */
+  --radius-lg: 12px;   /* hero, diálogo, cartão de auth */
+  --radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 1px 2px rgba(18, 19, 26, .06);
+  --shadow-card: 0 1px 2px rgba(18, 19, 26, .04), 0 6px 20px rgba(18, 19, 26, .06);
+  --shadow-pop: 0 14px 36px rgba(18, 19, 26, .16);
+
+  /* ---------- Layout ---------- */
+  --container-width: 1160px;
+  --sidebar-w: 208px;
+  --sidebar-w-mini: 72px;
+  --topbar-h: 68px;
+
+  /* ---------- Movimento ---------- */
+  --ease-menu: cubic-bezier(.32, .72, 0, 1);
+  --dur-menu: .36s;
+}
+
+/* ============================================================
+   Tema escuro (aplicado por preferencias.js nas telas logadas)
+   ============================================================ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #121316;
+  --card: #1a1b20;
+  --line: #2a2c34;
+  --surface: #262830;
+  --surface-soft: #1f2127;
+  --hover: #2b2d36;
+  --sidebar-bg: #15161a;
+  --nav-ativo: #0c1c4d;
+  --border-control: #6b7080;
+  --focus: #8eaaff;
+
+  --ink: #ecedf1;
+  --ink-soft: #a4a7b1;
+  --ink-faint: #8d909b;
+  --title: #f2f4fa;
+
+  --brand-text: #8eaaff;
+  --brand-hover: #2f5df0;
+  --brand-bright: #5b84ff;
+  --brand-tint: rgba(91, 132, 255, .16);
+  --brand-tint-hover: rgba(91, 132, 255, .28);
+  --glow: rgba(91, 132, 255, .08);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, .5);
+
+  --ok: #5fd39a;       --ok-bg: rgba(95, 211, 154, .14);
+  --warn: #f2b45a;     --warn-bg: rgba(242, 180, 90, .14);
+  --bad: #ff8a80;      --bad-bg: rgba(255, 138, 128, .14);
+  --info: #8eaaff;     --info-bg: rgba(91, 132, 255, .16);
+}

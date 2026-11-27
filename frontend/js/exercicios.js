@@ -188,7 +188,7 @@
   });
 
   // remove acentos para a busca funcionar com "logica" ou "lógica"
-  const normalizar = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const { normalizar } = NivelDevUtil;
 
   busca.addEventListener('input', () => {
     const termo = normalizar(busca.value.trim());

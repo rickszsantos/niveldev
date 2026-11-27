@@ -14,53 +14,7 @@
    1. TEMA
    ============================================================ */
 
-:root {
-  color-scheme: light;
-
-  --title: #0c1c4d;              /* títulos */
-  --brand-text: #1547d6;         /* azul usado em textos e ícones (mais claro no escuro) */
-  --brand-tint: #e3ecff;         /* fundo azul suave (ícones, tags) */
-  --brand-tint-hover: #cfdcfb;
-  --ink-faint: #8c8c86;
-  --shadow-card: 0 1px 2px rgba(18, 19, 26, .04), 0 6px 20px rgba(18, 19, 26, .05);
-  --shadow-pop: 0 14px 36px rgba(18, 19, 26, .16);
-  --glow: rgba(21, 71, 214, .05);
-  --nav-ativo: #0c1c4d;          /* aba selecionada no menu: cinza escuro */
-  --hover: #e9e9e5;              /* fundo ao passar o mouse (cinza um pouco mais escuro) */
-  --sidebar-bg: #f6f6f4;         /* menu: branco um tom mais escuro que o topo (contraste) */
-
-  --ok: #12804a;       --ok-bg: #e5f5ec;
-  --warn: #a15c07;     --warn-bg: #fdf1dc;
-  --bad: #b42318;      --bad-bg: #fdeceb;
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-
-  --paper: #121316;
-  --card: #1a1b20;
-  --line: #2a2c34;
-  --surface: #262830;
-  --surface-soft: #1f2127;
-  --ink: #ecedf1;
-  --ink-soft: #a4a7b1;
-  --ink-faint: #70737d;
-
-  --title: #f2f4fa;
-  --brand-text: #8eaaff;
-  --brand-tint: rgba(91, 132, 255, .16);
-  --brand-tint-hover: rgba(91, 132, 255, .28);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, .35);
-  --shadow-pop: 0 14px 36px rgba(0, 0, 0, .5);
-  --glow: rgba(91, 132, 255, .08);
-  --nav-ativo: #0c1c4d;
-  --hover: #2b2d36;
-  --sidebar-bg: #15161a;
-
-  --ok: #5fd39a;       --ok-bg: rgba(95, 211, 154, .14);
-  --warn: #f2b45a;     --warn-bg: rgba(242, 180, 90, .14);
-  --bad: #ff8a80;      --bad-bg: rgba(255, 138, 128, .14);
-}
+/* Variáveis de tema (claro/escuro): ver css/tokens.css */
 
 .logo-escuro { display: none; }
 html[data-theme="dark"] .logo-claro  { display: none; }
@@ -78,12 +32,6 @@ html.pronto .app-card {
    2. ESTRUTURA
    ============================================================ */
 
-:root {
-  --sidebar-w: 208px;
-  --sidebar-w-mini: 72px;
-  --topbar-h: 68px;
-}
-
 .app-page {
   background: var(--paper);
   color: var(--ink);
@@ -98,8 +46,6 @@ html.pronto .app-card {
 /* ---------- Menu lateral ---------- */
 
 /* curva que já arranca rápido e pousa devagar (a antiga começava parada e parecia atraso) */
-:root { --ease-menu: cubic-bezier(.32, .72, 0, 1); --dur-menu: .36s; }
-
 .app-sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -127,7 +73,7 @@ html.pronto .app-card {
   height: 36px;
   padding-left: 7px;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 .app-logo img {
@@ -154,7 +100,7 @@ html.pronto .app-card {
   gap: 12px;
   height: 42px;
   padding: 0 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
@@ -289,7 +235,7 @@ html.pronto .app-card {
   border-radius: 6px;
   background: #1c1d24;
   color: #fff;
-  font: 500 12.5px/1 'IBM Plex Sans', system-ui, sans-serif;
+  font: 500 12.5px/1 var(--font-base);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -406,7 +352,7 @@ html.pronto .app-card {
   border: 0;
   outline: none;
   background: transparent;
-  font: 400 14px 'IBM Plex Sans', system-ui, sans-serif;
+  font: 400 14px var(--font-base);
   color: var(--ink);
   opacity: 0;
   transition: width .24s cubic-bezier(.4, 0, .2, 1), padding .24s, opacity .2s;
@@ -517,7 +463,7 @@ html.pronto .app-card {
   color: #fff;
   display: grid;
   place-items: center;
-  font: 600 13px 'Space Grotesk', system-ui, sans-serif;
+  font: 600 13px var(--font-title);
   letter-spacing: .02em;
   background-size: cover;
   background-position: center;
@@ -565,7 +511,7 @@ html.pronto .app-card {
   border: 0;
   background: transparent;
   border-radius: 6px;
-  font: 500 14px 'IBM Plex Sans', system-ui, sans-serif;
+  font: 500 14px var(--font-base);
   color: var(--ink);
   cursor: pointer;
 }
@@ -577,7 +523,7 @@ html.pronto .app-card {
 
 .app-pop-titulo {
   padding: 10px 12px 8px;
-  font: 600 14px 'Space Grotesk', system-ui, sans-serif;
+  font: 600 14px var(--font-title);
   color: var(--title);
 }
 
@@ -688,7 +634,7 @@ html.pronto .app-card {
 .app-card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
 
@@ -796,7 +742,7 @@ html.pronto .app-card {
   stroke-linejoin: round;
 }
 
-.estado-vazio strong { font: 600 18px 'Space Grotesk', system-ui, sans-serif; color: var(--title); }
+.estado-vazio strong { font: 600 18px var(--font-title); color: var(--title); }
 .estado-vazio p { max-width: 340px; font-size: 15px; color: var(--ink-soft); }
 
 /* ---------- Esqueleto (carregando) ---------- */
@@ -845,7 +791,7 @@ html.pronto .app-card {
   border-radius: 6px;
   background: #1c1d24;
   color: #fff;
-  font: 500 14px 'IBM Plex Sans', system-ui, sans-serif;
+  font: 500 14px var(--font-base);
   box-shadow: var(--shadow-pop);
   animation: toast-entrar .28s cubic-bezier(.2, .8, .2, 1) both;
 }

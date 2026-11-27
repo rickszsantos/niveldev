@@ -103,7 +103,7 @@
 
   /* ---------- 3) FORMULÁRIOS ---------- */
 
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const EMAIL_REGEX = NivelDevUtil.EMAIL_REGEX;
   const SENHA_MIN = 8; // mesma regra do back-end
 
   const $ = (id) => document.getElementById(id);

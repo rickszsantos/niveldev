@@ -28,8 +28,7 @@
   }
 
   // escapa o texto antes de montar HTML (os títulos vêm do banco, escritos por professores)
-  const esc = (s) => String(s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const { esc, normalizar } = NivelDevUtil;
 
   /* ---------- ELEMENTOS ---------- */
   const $ = (id) => document.getElementById(id);
@@ -91,8 +90,6 @@
   /* ---------- FILTROS ---------- */
 
   // remove acentos para a busca funcionar com "numero" ou "número"
-  const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
   function filtrar() {
     const termo = normalizar(busca.value.trim());
 

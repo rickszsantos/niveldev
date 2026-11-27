@@ -59,19 +59,10 @@
     ],
   };
 
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const { esc, iniciais, lerJson, gravarJson, EMAIL_REGEX } = NivelDevUtil;
   const totalConquistas = () => progresso.conquistas.filter((q) => q.liberada).length;
 
   /* ---------- PREFERÊNCIAS E PERFIL (localStorage) ---------- */
-  const lerJson = (chave, padrao) => {
-    try { return Object.assign({}, padrao, JSON.parse(localStorage.getItem(chave) || '{}')); }
-    catch (e) { return Object.assign({}, padrao); }
-  };
-  const gravarJson = (chave, valor) => {
-    try { localStorage.setItem(chave, JSON.stringify(valor)); return true; }
-    catch (e) { return false; }
-  };
-
   const PADRAO_PREFS = {
     notif: true, notifAtividades: true, notifCursos: true,
     visibilidade: 'publico', mostrarEmail: false, mostrarProgresso: true, mostrarConquistas: true,
@@ -87,12 +78,6 @@
   const usernamePadrao = (u) => {
     const base = ((u && u.email) || (u && u.nome) || 'aluno').split('@')[0];
     return base.toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 24) || 'aluno';
-  };
-
-  const iniciais = (nome) => {
-    const p = (nome || '').trim().split(/\s+/).filter(Boolean);
-    if (!p.length) return '?';
-    return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
   };
 
   function pintarAvatar(el, nome, foto) {
@@ -365,8 +350,6 @@
     alternarForm(id, $(id).hidden);
   }));
   document.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', () => alternarForm(b.dataset.fecha, false)));
-
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelector('[data-form="senha"]').addEventListener('submit', (e) => {
     e.preventDefault();

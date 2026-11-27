@@ -76,8 +76,7 @@
     return;
   }
 
-  function lerLS(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
-  function salvarLS(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) { /* sem storage: tudo bem */ } }
+  const { lerLS, salvarLS, esc } = NivelDevUtil;
 
   // O selo "Resolvido" vem do servidor: existe alguma submissão ACEITO deste aluno neste exercício?
   const marcarResolvido = () => { $('rs-resolvido').hidden = false; };
@@ -135,7 +134,6 @@
   const chaveCodigo = () => 'niveldev_codigo_' + exercicio.id + (lingua === 'python' ? '' : '_' + lingua);
   const codigoInicial = () => L().inicial(exercicio);
 
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // Colorir o código: comentários, textos, números, palavras da linguagem e funções nativas
   function colorir(src) {

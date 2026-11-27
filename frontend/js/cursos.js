@@ -1,6 +1,6 @@
 /* ============================================================
    NívelDev — tela de Cursos (cursos.html)
-   Banner com pontinhos + carrosséis: "Cursos em Destaque",
+   Banner com pontinhos + carrosséis (setas nas pontas de cada grade): "Cursos em Destaque",
    "Mais Procurados", "Desenvolvimento Full Stack" e
    "Recomendados para você".
    Menu, topo, usuário e proteção da página: js/layout.js.
@@ -17,28 +17,28 @@
        nota / avaliacoes: média e quantidade de avaliações
        alunos: texto ("100k+")   preco: em reais */
   const SECOES = [
-    { id: 'destaque', titulo: 'Cursos em Destaque', icone: 'estrela', cursos: [
+    { id: 'destaque', titulo: 'Cursos em Destaque', cursos: [
       { id: 'python',     titulo: 'Python do Zero ao Avançado',   desc: 'Aprenda Python desde o básico até recursos avançados.', logo: 'python', cor: 'marinho',  nota: 4.9, avaliacoes: '12k', alunos: '100k+', preco: 79.90, selo: 'Mais Popular' },
       { id: 'javascript', titulo: 'JavaScript Essencial',         desc: 'Domine a linguagem que move a web.',                    logo: 'js',     cor: 'amarelo',  nota: 4.8, avaliacoes: '9k',  alunos: '80k+',  preco: 69.90, selo: 'Em Alta' },
       { id: 'web',        titulo: 'Desenvolvimento Web Completo', desc: 'Crie sites modernos com HTML, CSS e JavaScript.',       logo: 'web',    cor: 'roxo',     nota: 4.9, avaliacoes: '15k', alunos: '120k+', preco: 89.90, selo: 'Novo' },
       { id: 'java',       titulo: 'Java Fundamentals',            desc: 'Aprenda Java do zero com projetos práticos.',           logo: 'java',   cor: 'marinho',  nota: 4.8, avaliacoes: '8k',  alunos: '70k+',  preco: 89.90 },
       { id: 'dados',   titulo: 'Python para Ciência de Dados', desc: 'Analise dados com Python, Pandas e gráficos.',      logo: 'python', cor: 'azul2',   nota: 4.8, avaliacoes: '6k', alunos: '55k+', preco: 84.90 },
     ] },
-    { id: 'procurados', titulo: 'Mais Procurados', icone: 'chama', cursos: [
+    { id: 'procurados', titulo: 'Mais Procurados', cursos: [
       { id: 'cpp',    titulo: 'C++ do Zero ao Avançado', desc: 'Aprenda C++ de forma simples e prática.',           logo: 'cpp',    cor: 'roxo3',   nota: 4.7, avaliacoes: '5k', alunos: '50k+', preco: 69.90 },
       { id: 'nodejs', titulo: 'Node.js na Prática',      desc: 'Construa APIs e aplicações com Node.js.',           logo: 'node',   cor: 'verde',   nota: 4.9, avaliacoes: '8k', alunos: '60k+', preco: 79.90 },
       { id: 'git',    titulo: 'Git e GitHub',            desc: 'Controle versões e colabore em seus projetos.',     logo: 'git',    cor: 'laranja', nota: 4.8, avaliacoes: '6k', alunos: '60k+', preco: 49.90 },
       { id: 'docker', titulo: 'Docker Essencial',        desc: 'Aprenda a usar containers com Docker.',             logo: 'docker', cor: 'azul',    nota: 4.7, avaliacoes: '4k', alunos: '35k+', preco: 59.90 },
       { id: 'testes',  titulo: 'Testes Automatizados',          desc: 'Garanta a qualidade do código com testes.',         logo: 'codigo', cor: 'escuro',  nota: 4.7, avaliacoes: '3k', alunos: '30k+', preco: 59.90 },
     ] },
-    { id: 'fullstack', titulo: 'Desenvolvimento Full Stack', icone: 'camadas', cursos: [
+    { id: 'fullstack', titulo: 'Desenvolvimento Full Stack', cursos: [
       { id: 'react',    titulo: 'React do Zero ao Avançado',     desc: 'Crie interfaces modernas com React.',                  logo: 'react',    cor: 'escuro',   nota: 4.8, avaliacoes: '10k', alunos: '90k+', preco: 79.90 },
       { id: 'spring',   titulo: 'Spring Boot na Prática',        desc: 'Desenvolva APIs robustas com Spring Boot.',            logo: 'spring',   cor: 'verde2',   nota: 4.9, avaliacoes: '7k',  alunos: '70k+', preco: 89.90 },
       { id: 'postgres', titulo: 'Banco de Dados com PostgreSQL', desc: 'Aprenda a trabalhar com bancos de dados PostgreSQL.',  logo: 'banco',    cor: 'azul2',    nota: 4.8, avaliacoes: '5k',  alunos: '60k+', preco: 69.90 },
       { id: 'angular',  titulo: 'Desenvolvimento Web Moderno',   desc: 'Construa aplicações completas com Angular.',           logo: 'angular',  cor: 'vermelho', nota: 4.7, avaliacoes: '5k',  alunos: '50k+', preco: 79.90 },
       { id: 'next',    titulo: 'Next.js Moderno',               desc: 'Crie aplicações React rápidas e otimizadas.',       logo: 'react',  cor: 'roxo3',   nota: 4.8, avaliacoes: '4k', alunos: '40k+', preco: 79.90 },
     ] },
-    { id: 'recomendados', titulo: 'Recomendados para você', icone: 'trofeu', cursos: [
+    { id: 'recomendados', titulo: 'Recomendados para você', cursos: [
       { id: 'typescript', titulo: 'TypeScript na Prática',          desc: 'Escreva JavaScript mais seguro e escalável.',        logo: 'ts',     cor: 'azul',   nota: 4.8, avaliacoes: '6k', alunos: '45k+', preco: 69.90 },
       { id: 'algoritmos', titulo: 'Algoritmos e Lógica',            desc: 'Desenvolva seu raciocínio lógico com algoritmos.',   logo: 'codigo', cor: 'roxo2',  nota: 4.8, avaliacoes: '6k', alunos: '55k+', preco: 59.90 },
       { id: 'linux',      titulo: 'Linux para Desenvolvedores',     desc: 'Aprenda os principais comandos e ferramentas.',      logo: 'linux',  cor: 'verde',  nota: 4.7, avaliacoes: '5k', alunos: '40k+', preco: 49.90 },
@@ -89,19 +89,10 @@
     ts:     '<rect x="6" y="6" width="52" height="52" rx="6" fill="#fff"/><text x="52" y="52" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" fill="#1b5bd8">TS</text>',
   };
 
-  const ICONES_SECAO = {
-    estrela: '<svg class="cr-sec-icone azul" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8L12 2.8z"/></svg>',
-    chama:   '<svg class="cr-sec-icone laranja" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.4 5.5 5.6 5.5 11a5.5 5.5 0 01-11 0c0-2 .9-3.5 2-4.7.2 1.5.9 2.4 1.9 2.7C10 8 10.6 4.6 12 2z"/></svg>',
-    camadas: '<svg class="cr-sec-icone azul" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.8-9 4.8-9-4.8L12 3z"/><path d="M3.5 12.2L12 16.7l8.5-4.5M3.5 16.4L12 21l8.5-4.6" fill="none" stroke="#1f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    trofeu:  '<svg class="cr-sec-icone dourado" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 01-10 0V3z"/><path d="M7 5H3.5c0 3 1.3 4.6 3.8 5M17 5h3.5c0 3-1.3 4.6-3.8 5" fill="none" stroke="#f5b301" stroke-width="2"/><path d="M10.5 13h3v3h-3zM8 20h8v-2.5H8z"/></svg>',
-  };
-
-  const ESTRELA = '<svg class="cr-estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8L12 2.8z"/></svg>';
-  const PESSOAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.4 2.7-5.5 6-5.5s6 2.1 6 5.5"/><path d="M16 5.6a3.2 3.2 0 010 5.8M17.5 14c2.2.5 3.5 2.2 3.5 5"/></svg>';
   const SETA_E = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
   const SETA_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
 
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const { esc } = NivelDevUtil;
   const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const nota = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
 
@@ -120,8 +111,8 @@
             <h3>${esc(c.titulo)}</h3>
             <p>${esc(c.desc)}</p>
             <div class="cr-meta">
-              <span class="cr-nota" aria-label="Nota ${nota(c.nota)} de 5, ${esc(c.avaliacoes)} avaliações">${ESTRELA}<b>${nota(c.nota)}</b> (${esc(c.avaliacoes)} avaliações)</span>
-              <span class="cr-alunos" aria-label="${esc(c.alunos)} alunos">${PESSOAS}${esc(c.alunos)} alunos</span>
+              <span class="cr-nota">Nota <b>${nota(c.nota)}</b> (${esc(c.avaliacoes)} avaliações)</span>
+              <span class="cr-alunos">${esc(c.alunos)} alunos</span>
             </div>
             <div class="cr-rodape">
               <strong class="cr-preco">${reais(c.preco)}</strong>
@@ -136,13 +127,13 @@
     return `
       <section aria-labelledby="cr-${s.id}-titulo">
         <div class="cr-sec-topo">
-          <h2 class="cr-sec-titulo" id="cr-${s.id}-titulo" tabindex="-1">${ICONES_SECAO[s.icone]}${esc(s.titulo)}</h2>
-          <div class="cr-setas">
-            <button type="button" class="cr-seta" data-dir="-1" aria-label="Cursos anteriores de ${esc(s.titulo)}">${SETA_E}</button>
-            <button type="button" class="cr-seta" data-dir="1" aria-label="Próximos cursos de ${esc(s.titulo)}">${SETA_D}</button>
-          </div>
+          <h2 class="cr-sec-titulo" id="cr-${s.id}-titulo" tabindex="-1">${esc(s.titulo)}</h2>
         </div>
-        <ul class="cr-trilho" id="cr-${s.id}">${s.cursos.map(cardCurso).join('')}</ul>
+        <div class="cr-carrossel">
+          <button type="button" class="cr-seta cr-seta--ant" data-dir="-1" aria-label="Cursos anteriores de ${esc(s.titulo)}">${SETA_E}</button>
+          <ul class="cr-trilho" id="cr-${s.id}">${s.cursos.map(cardCurso).join('')}</ul>
+          <button type="button" class="cr-seta cr-seta--prox" data-dir="1" aria-label="Próximos cursos de ${esc(s.titulo)}">${SETA_D}</button>
+        </div>
       </section>`;
   }
 
@@ -211,6 +202,12 @@
 
   mostrarBanner(0);
   agendar();
+
+  /* ---------- TORNE-SE UM INSTRUTOR ---------- */
+  // TODO: quando existir o cadastro de instrutores, troque o aviso pela navegação de verdade
+  $('cr-instrutor-btn').addEventListener('click', () => {
+    NivelDevUI.toast('O cadastro de instrutores chega em breve.', 'info');
+  });
 
   /* ---------- ACESSAR CURSO ---------- */
   // TODO: quando existir a API de matrículas/pagamento, troque o aviso pela navegação de verdade

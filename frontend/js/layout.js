@@ -171,11 +171,7 @@
   const ouvintes = [];
   let usuarioAtual = NivelDevAuth.getUser();
 
-  const iniciais = (nome) => {
-    const partes = (nome || '').trim().split(/\s+/).filter(Boolean);
-    if (!partes.length) return '?';
-    return (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase();
-  };
+  const { iniciais } = NivelDevUtil;
 
   // foto escolhida em "Meu Perfil" (guardada só neste navegador por enquanto)
   function fotoSalva(usuario) {

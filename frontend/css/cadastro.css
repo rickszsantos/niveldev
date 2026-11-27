@@ -1,44 +1,40 @@
 /* ==========================================================
    NívelDev — Telas de autenticação (Cadastro e, depois, Login)
-   Arquivo independente: não depende do style.css da Home.
+   Depende de tokens.css (cores/tipos) e style.css (reset).
    As cores são as mesmas da marca (--cd-brand-deep e --cd-brand).
 
    Sumário
-   1. Variáveis
-   2. Base
-   3. Layout em duas colunas
-   4. Lado da marca (azul)
-   5. Cartão e cabeçalho do formulário
-   6. Campos
-   7. Senha: mostrar/ocultar, força e regras
-   8. Botão principal e spinner
-   9. Alertas
-   10. Responsividade
-   11. Movimento reduzido
+   1. Variáveis (aliases de tokens.css)    2. Base
+   3. Layout                               5. Cartão e cabeçalho do formulário
+   6. Campos                               7. Senha
+   8. Botão principal e spinner            9. Alertas
+   10. Responsividade                      11. Movimento reduzido
+   (a numeração pula o 4: o lado azul da marca foi removido por não ser usado)
    ========================================================== */
 
 /* ========== 1. Variáveis ========== */
 :root {
-  --cd-brand-deep: var(--brand-deep, #0c1c4d);
-  --cd-brand: var(--brand, #1547d6);
-  --cd-brand-bright: #3b82f6;
-  --cd-brand-soft: #e8efff;
+  /* aliases: apontam para css/tokens.css (carregue-o antes deste arquivo) */
+  --cd-brand-deep: var(--brand-deep);
+  --cd-brand: var(--brand);
+  --cd-brand-bright: var(--brand-bright);
+  --cd-brand-soft: var(--brand-tint);
 
-  --cd-ink: #0f1b33;
-  --cd-ink-muted: #56637a;
-  --cd-line: #d6deeb;
-  --cd-paper: #ffffff;
-  --cd-bg: #f4f7fc;
+  --cd-ink: var(--ink);
+  --cd-ink-muted: var(--ink-soft);
+  --cd-line: var(--line);
+  --cd-paper: var(--card);
+  --cd-bg: var(--paper);
 
-  --cd-success: #12a150;
-  --cd-warning: #e8a317;
-  --cd-danger: #d92d20;
+  --cd-success: var(--ok);
+  --cd-warning: var(--warn);
+  --cd-danger: var(--bad);
 
-  --cd-font-title: "Space Grotesk", system-ui, sans-serif;
-  --cd-font-base: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cd-font-code: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --cd-font-title: var(--font-title);
+  --cd-font-base: var(--font-base);
+  --cd-font-code: var(--font-code);
 
-  --cd-radius-sm: 6px;
+  --cd-radius-sm: var(--radius-sm);
   --cd-radius-md: 14px;
   --cd-radius-lg: 20px;
   --cd-shadow-card: 0 20px 48px rgba(12, 28, 77, 0.10);
@@ -92,97 +88,11 @@ body.auth-page {
    No cadastro não há menu, então o botão vai para a 3ª coluna. */
 .auth-page .header-actions { grid-column: 3; }
 
-/* ========== 3. Layout em duas colunas ========== */
+/* ========== 3. Layout ========== */
 .auth-layout {
   display: grid;
   grid-template-columns: minmax(360px, 5fr) 7fr;
   min-height: calc(100vh - 68px); /* desconta a altura do cabeçalho */
-}
-
-/* ========== 4. Lado da marca (azul) ========== */
-.auth-brand {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 48px;
-  color: #fff;
-  background: linear-gradient(150deg, var(--cd-brand-deep) 0%, var(--cd-brand) 70%, var(--cd-brand-bright) 100%);
-}
-
-/* Símbolos de código ao fundo, como no hero da Home */
-.auth-brand-pattern {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23fff' font-family='monospace' font-size='18'%3E%3Ctext x='10' y='30'%3E%26lt;/%26gt;%3C/text%3E%3Ctext x='80' y='80'%3E%7B %7D%3C/text%3E%3Ctext x='20' y='120'%3E( )%3C/text%3E%3C/g%3E%3C/svg%3E");
-}
-
-.auth-brand > *:not(.auth-brand-pattern) { position: relative; }
-
-.auth-brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-  text-decoration: none;
-  font-family: var(--cd-font-title);
-  font-weight: 700;
-  font-size: 1.4rem;
-}
-.auth-brand-logo {
-  align-self: center; /* centraliza a logo e o nome no painel azul */
-}
-
-.auth-brand-logo img {
-  width: auto;
-  height: 52px;
-}
-
-.auth-brand-copy h2 {
-  font-family: var(--cd-font-title);
-  font-size: clamp(2rem, 3.4vw, 2.9rem);
-  line-height: 1.08;
-  margin-bottom: 16px;
-}
-.auth-brand-copy > p {
-  max-width: 400px;
-  font-size: 1.05rem;
-  opacity: 0.88;
-  margin-bottom: 32px;
-}
-
-.auth-benefits {
-  list-style: none;
-  display: grid;
-  gap: 14px;
-}
-.auth-benefits li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 500;
-}
-.benefit-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--cd-radius-sm);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-family: var(--cd-font-code);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.auth-brand-foot {
-  font-size: 0.85rem;
-  opacity: 0.65;
 }
 
 /* ========== 5. Cartão e cabeçalho do formulário ========== */
@@ -197,20 +107,6 @@ body.auth-page {
   width: 100%;
   max-width: 460px;
 }
-
-.auth-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 8px;
-  color: var(--cd-ink-muted);
-  font-weight: 500;
-  text-decoration: none;
-  transition: color var(--cd-transition);
-}
-.auth-back:hover { color: var(--cd-brand); }
-
-.auth-mobile-logo { display: none; }
 
 .auth-header { margin-bottom: 28px; }
 .auth-header h1 {
@@ -336,22 +232,6 @@ body.auth-page {
 }
 .strength-label:empty { display: none; }
 
-.password-rules {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: 8px;
-  font-size: 0.82rem;
-  color: var(--cd-ink-muted);
-}
-.password-rules li::before {
-  content: "○ ";
-  font-family: var(--cd-font-code);
-}
-.password-rules li.ok { color: var(--cd-success); }
-.password-rules li.ok::before { content: "✓ "; }
-
 /* ========== 8. Botão principal e spinner ========== */
 .btn-primary {
   position: relative;
@@ -423,28 +303,10 @@ body.auth-page {
 @media (max-width: 960px) {
   .auth-page .header-actions { grid-column: 2; }
   .auth-layout { grid-template-columns: 1fr; }
-  .auth-brand { display: none; }
 
   .auth-panel {
     align-items: flex-start;
     padding: 24px 16px 40px;
-  }
-
-  .auth-mobile-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    font-family: var(--cd-font-title);
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--cd-brand-deep);
-  }
-  .auth-mobile-logo img {
-    width: 40px;
-    height: 40px;
-    border-radius: 6px;
-    object-fit: cover;
   }
 
   .auth-header h1 { font-size: 1.7rem; }

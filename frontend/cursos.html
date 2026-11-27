@@ -11,9 +11,11 @@
   <link rel="apple-touch-icon" href="img/favicon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 
   <script src="js/preferencias.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/app-base.css">
   <link rel="stylesheet" href="css/cursos.css">
@@ -61,10 +63,20 @@
         <!-- Seções (cada uma é um carrossel horizontal) -->
         <div id="cr-secoes"></div>
 
+        <!-- Chamada final -->
+        <section class="cr-instrutor" aria-labelledby="cr-instrutor-titulo">
+          <div class="cr-instrutor-texto">
+            <h2 id="cr-instrutor-titulo">Ensine o que você sabe</h2>
+            <p>Crie cursos, compartilhe sua experiência e ajude novas pessoas a evoluir na programação.</p>
+          </div>
+          <button type="button" class="cr-instrutor-btn" id="cr-instrutor-btn">Torne-se um instrutor</button>
+        </section>
+
       </main>
     </div>
   </div>
 
+  <script src="js/util.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/layout.js"></script>

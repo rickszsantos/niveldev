@@ -96,6 +96,7 @@ const enviar = async (ator, corpo) => {
   const exercicio = await exercicioRepositorio.findById(exercicioId);
   if (!exercicio || !exercicio.ativo) throw new ErroApp('Exercício não encontrado.', 404);
 
+  
   const casos = await casoDeTesteRepositorio.listarPorExercicio(exercicioId);
   if (casos.length === 0) {
     throw new ErroApp('Este exercício ainda não tem casos de teste.', 409);

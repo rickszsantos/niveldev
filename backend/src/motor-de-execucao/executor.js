@@ -16,6 +16,7 @@ const limparErro = (texto) => texto
     .slice(-5)
     .join('\n')
     .slice(-500);
+    
 
 const executar = async ({ linguagem, codigo, casosDeTeste }) => {
     const id = `exec_${crypto.randomBytes(6).toString('hex')}`;

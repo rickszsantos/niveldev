@@ -47,7 +47,7 @@
   border: 0;
   background: none;
   color: var(--brand-text);
-  font: 600 14px 'IBM Plex Sans', system-ui, sans-serif;
+  font: 600 14px var(--font-base);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -67,7 +67,7 @@
   gap: 32px;
   margin-top: 28px;
   padding: 28px 36px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: linear-gradient(100deg, #0b3a9e 0%, #1547d6 55%, #2f6df0 100%);
   color: #fff;
   box-shadow: var(--shadow-card);
@@ -149,7 +149,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--brand-text);
-  font: 600 14px 'IBM Plex Sans', system-ui, sans-serif;
+  font: 600 14px var(--font-base);
   cursor: pointer;
   transition: background .15s;
 }
@@ -175,7 +175,7 @@
 .pf-linhas dd { margin: 0; font-size: 15.5px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
 
 /* seu progresso (resumo) */
-.pf-pct { font: 700 54px/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.03em; color: var(--title); }
+.pf-pct { font: 700 54px/1 var(--font-title); letter-spacing: -.03em; color: var(--title); }
 .pf-pct-rotulo { margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
 
 .pf-barra { flex: none; height: 12px; margin-top: 18px; }
@@ -193,7 +193,7 @@
 .pf-num-ic { flex: none; color: var(--brand-text); display: grid; place-items: center; }
 .pf-num-ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.pf-numeros strong { display: block; font: 700 22px/1.1 'Space Grotesk', system-ui, sans-serif; color: var(--title); }
+.pf-numeros strong { display: block; font: 700 22px/1.1 var(--font-title); color: var(--title); }
 .pf-numeros span:not(.pf-num-ic) { display: block; font-size: 13.5px; line-height: 1.3; color: var(--ink-soft); }
 
 /* ---------- Medalhas hexagonais ---------- */
@@ -278,7 +278,7 @@
 
 .pg-stat-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.pg-stat strong { display: block; font: 700 32px/1.05 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.02em; color: var(--title); }
+.pg-stat strong { display: block; font: 700 32px/1.05 var(--font-title); letter-spacing: -.02em; color: var(--title); }
 .pg-stat > div > span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.3; color: var(--ink-soft); }
 
 /* ---------- PROGRESSO: anel e gráfico ---------- */
@@ -310,11 +310,11 @@
 html[data-theme="dark"] .anel-fill { stroke: var(--brand-bright); }
 
 .anel-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.anel-centro strong { font: 700 44px/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.03em; color: var(--title); }
+.anel-centro strong { font: 700 44px/1 var(--font-title); letter-spacing: -.03em; color: var(--title); }
 .anel-centro > span { margin-top: 4px; font-size: 15px; color: var(--ink-soft); }
 
 .pg-geral-texto { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-left: 26px; border-left: 1px solid var(--line); }
-.pg-geral-texto h4 { font: 600 19px/1.3 'Space Grotesk', system-ui, sans-serif; color: var(--title); }
+.pg-geral-texto h4 { font: 600 19px/1.3 var(--font-title); color: var(--title); }
 .pg-geral-texto p { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
 
 .pg-geral-texto .pg-incentivo {
