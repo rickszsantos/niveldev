@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  
-"scripts": {
+  "scripts": {
   "start": "node src/server.js",
   "dev": "node --watch src/server.js",
-  "test": "npm run test:security",
+  "test": "npm run test:unit && npm run test:security",
+  "test:unit": "c8 --check-coverage --lines 80 --branches 80 --functions 80 --statements 80 node --test test/unit/validadores-usuario.test.js",
   "test:security": "node test/security/env-security.test.js && node test/security/node-modules-security.test.js && node test/security/secrets-security.test.js"
-},
-
+  },
+  
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -22,5 +22,13 @@
     "express-rate-limit": "^8.7.2",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
 }

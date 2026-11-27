@@ -42,7 +42,7 @@ app.get('/health', async (req, res) => {
     try {
         await pool.query('SELECT 1');
         res.status(200).json({ status: 'ok' });
-    } catch (error) {
+    } catch {
         res.status(503).json({ status: 'banco indisponível' });
     }
 });

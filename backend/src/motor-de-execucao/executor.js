@@ -18,7 +18,8 @@ const limparErro = (texto) => texto
     .slice(-500);
     
 
-const executar = async ({ linguagem, codigo, casosDeTeste }) => {
+//colocar linguagem como param,etro para add novas linguagens
+const executar = async ({codigo, casosDeTeste }) => {
     const id = `exec_${crypto.randomBytes(6).toString('hex')}`;
     const pasta = path.join(PASTA_BASE, id);
     try {

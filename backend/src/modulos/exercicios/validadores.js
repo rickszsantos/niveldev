@@ -1,7 +1,6 @@
 const ErroApp = require('../../compartilhado/erros/ErroApp');
 
 
-const MAX_CASOS_POR_EXERCICIO = 50;
 const MAX_TEXTO_CASO = 10000; // caracteres de uma entrada ou de uma saída esperada
 
 const validarTitulo = (valor) => {
